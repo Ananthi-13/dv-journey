@@ -1,100 +1,198 @@
-##System verilog : it adds powerful features for design verification , easier to create test benches, write assertions , randomize test cases , build reusable verificaiton environments .
-##DATATYPES: 
->> logic , bit , byte , shortint , longint , int , integer , time.
-logic: replaces uses of reg , easier to use than reg. declaring tha values for eg: logic a .
-##FORMAT SPECIFIER
-%b - binary 
-%o - octal
-%d - decimal
-%h or %x - hexadecimal
-%c - character(ASCII)
-%s - string
-%f - real number
-%t  - simulation time
-bit : a two state datatype eg: 0 or 1
->> faster than 4 state types
-byte : an 8 bit signed datatype(-128 to 127)
-shortint : a 16 bit signed integer (-32768 to 32767)
-int : a 32 bit signed integer .used for loop variables,counters,calculations in verification.
-longint: 64 bit signed integer.
-integer:32 bit signed datatype
-but in system verilog int is preferred.
-time: stores simulation time as 64 bit value.
-##SUMMARY ABOUT DATATYPES
-Logic - unsigned 
-Bit - unsigned
-Time - unsigned
-Byte - signed (2 state)
-shortint - signed (2 state)
-int - signed (2 state)
-longint - signed (2 state)
-integer - signed (4 state)
+20-12-2026 
+# SystemVerilog Notes
 
-signed - +,-,0
-unsigned - 0 or +
+> It adds powerful features for design verification: easier to create test benches, write assertions, randomize test cases, and build reusable verification environments.
 
-8 bit - byte
-16 bit - shortint
-32 bit - int,integer
-64 bit - longint
+---
 
-Arrays - used to store multiple values of sane data type
+## Data Types
+
+`logic`, `bit`, `byte`, `shortint`, `longint`, `int`, `integer`, `time`
+
+- **`logic`**: Replaces uses of `reg`, easier to use than `reg`.
+  ```systemverilog
+  logic a;
+  ```
+- **`bit`**: A two-state datatype (e.g., `0` or `1`).
+  - Faster than 4-state types.
+- **`byte`**: An 8-bit signed datatype (`-128` to `127`).
+- **`shortint`**: A 16-bit signed integer (`-32768` to `32767`).
+- **`int`**: A 32-bit signed integer. Used for loop variables, counters, and calculations in verification.
+- **`longint`**: 64-bit signed integer.
+- **`integer`**: 32-bit signed datatype, but in SystemVerilog `int` is preferred.
+- **`time`**: Stores simulation time as a 64-bit value.
+
+### Format Specifiers
+
+| Specifier | Meaning |
+| :--- | :--- |
+| `%b` | Binary |
+| `%o` | Octal |
+| `%d` | Decimal |
+| `%h` or `%x` | Hexadecimal |
+| `%c` | Character (ASCII) |
+| `%s` | String |
+| `%f` | Real number |
+| `%t` | Simulation time |
+
+### Summary About Data Types
+
+| Data Type | Signedness | States | Bit Width |
+| :--- | :--- | :--- | :--- |
+| `logic` | Unsigned | — | — |
+| `bit` | Unsigned | — | — |
+| `time` | Unsigned | — | 64-bit |
+| `byte` | Signed | 2-state | 8-bit |
+| `shortint` | Signed | 2-state | 16-bit |
+| `int` | Signed | 2-state | 32-bit |
+| `longint` | Signed | 2-state | 64-bit |
+| `integer` | Signed | 4-state | 32-bit |
+
+- **Signed**: `+`, `-`, `0`
+- **Unsigned**: `0` or `+`
+- **Bit widths**:
+  - `8 bit` — `byte`
+  - `16 bit` — `shortint`
+  - `32 bit` — `int`, `integer`
+  - `64 bit` — `longint`
+
+---
+
+## Arrays
+
+Used to store multiple values of the same data type:
+
+```systemverilog
 logic arr[a];
+```
 
-Types of array: 
-Packed array : stores bits next to each other eg : logic [0:7]data;
+### Types of Arrays
 
-Unpacked array : stores multiple separate elements eg: logic data[8] ; 
-it means data[0] 
-data[1]
-data[2]
-data[3]
+- **Packed array**: Stores bits next to each other.
+  ```systemverilog
+  logic [0:7] data;
+  ```
 
-Mixed arrays : system verilog allows both together
-eg : 
-logic [7:0] memory[4]
-meaning : 
-memory[0] - 8 bits
-memory[1] - 8 bits
-memory[2] - 8 bits
-memory[3] - 8 bits
+- **Unpacked array**: Stores multiple separate elements.
+  ```systemverilog
+  logic data[8];
+  ```
+  It means:
+  ```text
+  data[0]
+  data[1]
+  data[2]
+  data[3]
+  ```
 
+- **Mixed arrays**: SystemVerilog allows both together.
+  ```systemverilog
+  logic [7:0] memory[4];
+  ```
+  Meaning:
+  ```text
+  memory[0] - 8 bits
+  memory[1] - 8 bits
+  memory[2] - 8 bits
+  memory[3] - 8 bits
+  ```
 
->>>Question explain logic[7:0] mem[16];
-mem has 16 elements (indexed as 0 to 15)
-each element is 8 bits wide 
-it represents a memory with 16 locations , each storing 1 byte
+### Question: Explain `logic [7:0] mem[16];`
 
-##STRUCTURES
->> group different datatypes into single variable .
-best example student details .
+- `mem` has **16 elements** (indexed as `0` to `15`).
+- Each element is **8 bits wide**.
+- It represents a memory with **16 locations**, each storing **1 byte**.
 
-Named structure (Typedef) : in structure we need to define structure for every student for eg if 50 students means we need to define structure for 50 times  . so Typedef rectify that disadvantage by adding another name for example : typedef struct { int roll_no;byte age;logic [7:0]marks; } student_t; student_t s1; student_t s2; student_t s3; just this lines repeats ... thats all . this is t
-enum witypedef.
+---
 
-packed structure : that is simple we include packed array inside structure . inside typedef struct packed { logic [7:0] addr; .... } packed_t;
+## Structures
 
-unpacked structure: this stores each field  separately . defined as typedef struct { logic [7:0] addr; ...} packet_t; simply not use the packed keyword.
+Group different datatypes into a single variable. Best example: student details.
 
-##ENUMERATION(enum) :
-It is a user defined datatype , that lets meaningful names to set of constant values. instead of state=0; we can write state =idle;
-SYNTAX : enum {IDLE,READ,WRITE} state;
-it automatically assigns values as idle =0,read=1,write=2;
-we can add custom values also by idle=3;
+### Named Structure (`typedef`)
 
-enum with logic type : usually storage size .
- eg: enum logic[1:0] { idle,read,write,done } state;    values becomes : idle 00,read 01,write 10,done 11.
- also use type def 
+In a structure we would otherwise need to define the structure for every student (for example, if there are 50 students we would need to define the structure 50 times). `typedef` rectifies that disadvantage by adding another name:
 
- for state transitions : 
- initial begin 
-    state=IDLE;
-    #10 state = READ;
-    #10 state = WRITE;
-    #10 state = DONE;
-    end 
-    Simulation flow will be 
-    time 0 - IDLE 
-    time 10 - READ 
-    time 20 - WRITE 
-    time 30 - DONE
+```systemverilog
+typedef struct {
+  int         roll_no;
+  byte        age;
+  logic [7:0] marks;
+} student_t;
+
+student_t s1;
+student_t s2;
+student_t s3;
+```
+
+Just these lines repeat — that's all.
+
+### Packed Structure
+
+We include packed fields inside the structure using the `packed` keyword:
+
+```systemverilog
+typedef struct packed {
+  logic [7:0] addr;
+  // ...
+} packed_t;
+```
+
+### Unpacked Structure
+
+This stores each field separately — simply do not use the `packed` keyword:
+
+```systemverilog
+typedef struct {
+  logic [7:0] addr;
+  // ...
+} packet_t;
+```
+
+---
+
+## Enumeration (`enum`)
+
+It is a user-defined datatype that gives meaningful names to a set of constant values. Instead of `state = 0;`, we can write `state = IDLE;`.
+
+### Syntax
+
+```systemverilog
+enum {IDLE, READ, WRITE} state;
+```
+
+- It automatically assigns values as `IDLE = 0`, `READ = 1`, `WRITE = 2`.
+- We can add custom values also, such as `IDLE = 3`.
+
+### `enum` with `logic` Type
+
+Usually specifies storage size (and can also use `typedef`):
+
+```systemverilog
+enum logic [1:0] {idle, read, write, done} state;
+```
+
+Values become: `idle = 00`, `read = 01`, `write = 10`, `done = 11`.
+
+### For State Transitions
+
+```systemverilog
+initial begin
+  state = IDLE;
+  #10 state = READ;
+  #10 state = WRITE;
+  #10 state = DONE;
+end
+```
+
+Simulation flow will be:
+
+```text
+time 0  - IDLE
+time 10 - READ
+time 20 - WRITE
+time 30 - DONE
+```
+systemverilog_notes.md
+Displaying systemverilog_notes.md.
+~ also done youtube tutorials for data types,structure,union,typedef with real time example system verilog coding from vlsi for you
