@@ -196,3 +196,38 @@ time 30 - DONE
 systemverilog_notes.md
 Displaying systemverilog_notes.md.
 ~ also done youtube tutorials for data types,structure,union,typedef with real time example system verilog coding from vlsi for you
+
+
+Arrays : collection of same datatypes 
+
+Static arrays : an array whose size is fixed at compile time and cannot be changed during simulation
+
+types: packed and unpacked arrays 
+packed: just like vector in verilog eg : logic[3:0] a;
+unpacked : int a[3:0]; declaring variable matters on both.
+
+Dynamic array : an array whose size is changable during run time.
+Before storing values, you must allocate memory with the new[] constructor. Until then, the array is empty (size() is 0).
+systemverilog
+module dynamic_array_demo;
+  logic [7:0] pkt [];   // 1D dynamic array of 8-bit logic values
+
+  initial begin
+    // Allocate 4 elements (initialized to default: 'x for logic, 0 for int)
+    pkt = new[4];
+    pkt = '{8'h11, 8'h22, 8'h33, 8'h44};
+
+    // Resize to 6 elements while keeping the existing 4 values
+    pkt = new[6](pkt);
+    pkt[4] = 8'h55;
+    pkt[5] = 8'h66;
+
+    foreach (pkt[i]) begin
+      $display("pkt[%0d] = 0x%0h", i, pkt[i]);
+    end
+
+    // Free memory and reset size back to 0
+    pkt.delete();
+    $display("Size after delete = %0d", pkt.size());
+  end
+endmodule
